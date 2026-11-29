@@ -40,11 +40,13 @@ genfscon sysfs /kernel/mm/vmscan/am_app_launch                                  
 genfscon sysfs /kernel/mm/vmscan/mem_boost_mode_system                                     u:object_r:sysfs_power_writable:s0
 genfscon sysfs /devices/platform/ems/emstune/req_level                                     u:object_r:sysfs_power_writable:s0
 genfscon sysfs /devices/platform/ems/emstune/req_mode                                      u:object_r:sysfs_power_writable:s0
+genfscon sysfs /devices/platform/ems/emstune/sched_boost                                   u:object_r:sysfs_power_writable:s0
 genfscon sysfs /devices/platform/exynos-ufcc/ucc/cstate_control                            u:object_r:sysfs_power_writable:s0
 genfscon sysfs /devices/platform/exynos-ufcc/ucc/cstate_control_level                      u:object_r:sysfs_power_writable:s0
 genfscon sysfs /devices/platform/exynos-ufcc/ufc/cpufreq_min_limit                         u:object_r:sysfs_power_writable:s0
 genfscon sysfs /devices/platform/exynos-ufcc/ufc/cpufreq_max_limit                         u:object_r:sysfs_power_writable:s0
 genfscon sysfs /devices/platform/17000010.devfreq_mif/devfreq/17000010.devfreq_mif/scaling_devfreq_min        u:object_r:sysfs_power_writable:s0
+genfscon sysfs /devices/platform/17000010.devfreq_mif/devfreq/17000010.devfreq_mif/scaling_devfreq_max        u:object_r:sysfs_power_writable:s0
 
 # Thermal
 genfscon sysfs /devices/platform/samsung_mobile_device/samsung_mobile_device:battery/power_supply/battery/temp     u:object_r:sysfs_thermal:s0

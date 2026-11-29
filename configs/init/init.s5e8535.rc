@@ -154,6 +154,8 @@ on init
     write /dev/cpuctl/top-app/cpu.uclamp.min 1
     chown root system /dev/cpuctl/top-app/cpu.uclamp.min
     chmod 0664 /dev/cpuctl/top-app/cpu.uclamp.min
+    chown system system /sys/kernel/mm/vmscan/am_app_launch
+    chmod 0664 /sys/kernel/mm/vmscan/am_app_launch
 
     # Clear sched_util_clamp_min_rt_default
     write /proc/sys/kernel/sched_util_clamp_min_rt_default 0
@@ -163,6 +165,9 @@ on init
 
     # EMS interfaces
     chown system system /dev/ems
+    chown system system /sys/devices/platform/ems/emstune/req_mode
+    chown system system /sys/devices/platform/ems/emstune/req_level
+    chown system system /sys/devices/platform/ems/emstune/sched_boost
     chown system system /sys/kernel/ems/emstune/req_mode
     chown system system /sys/kernel/ems/emstune/req_level
     chown system system /sys/kernel/ems/emstune/aio_tuner
@@ -170,8 +175,12 @@ on init
     chown system system /sys/kernel/ems/emstune/sched_boost
     chown system system /sys/kernel/ems/emstune/task_boost
     chown system system /sys/kernel/ems/emstune/task_boost_del
+    chmod 0664 /sys/devices/platform/ems/emstune/req_mode
+    chmod 0664 /sys/devices/platform/ems/emstune/req_level
+    chmod 0664 /sys/devices/platform/ems/emstune/sched_boost
     chmod 0664 /sys/kernel/ems/emstune/req_mode
     chmod 0664 /sys/kernel/ems/emstune/req_level
+    chmod 0664 /sys/kernel/ems/emstune/sched_boost
     chown system system /sys/kernel/ems/energy_step/coregroup0/uclamp_min
     chown system system /sys/kernel/ems/energy_step/coregroup6/uclamp_min
     chown system system /sys/kernel/ems/energy_step/coregroup0/uclamp_max
@@ -306,10 +315,10 @@ on init
     chmod 664 /dev/cpuset/system-background/cpus
     chmod 664 /dev/cpuset/restricted/cpus
     write /dev/cpuset/top-app/cpus 0-7
-    write /dev/cpuset/foreground/cpus 0-4,6-7
+    write /dev/cpuset/foreground/cpus 0-7
     write /dev/cpuset/background/cpus 0-3
     write /dev/cpuset/system-background/cpus 0-3
-    write /dev/cpuset/dexopt/cpus 0-6
+    write /dev/cpuset/dexopt/cpus 0-7
 
 # foreground-boost
     mkdir /dev/cpuset/foreground-boost
@@ -340,7 +349,7 @@ on init
 
     chmod 0664 /dev/cpuset/sf/cpus
     chown system system /dev/cpuset/sf/cpus
-    write /dev/cpuset/sf/cpus 6-7
+    write /dev/cpuset/sf/cpus 0-7
 
     # Apply network parameters for high data performance.
     write /proc/sys/net/core/rmem_default 327680
@@ -809,10 +818,16 @@ on boot
 
     # Permissions for Touchscreen
     chown system system /sys/class/sec/tsp/cmd
+    chown system system /sys/devices/virtual/sec/tsp/cmd
+    chmod 0660 /sys/devices/virtual/sec/tsp/cmd
     chown system system /sys/class/sec/tsp/input/enabled
     chmod 0660 /sys/class/sec/tsp/input/enabled
+    chown system system /sys/devices/virtual/sec/tsp/input/enabled
+    chmod 0660 /sys/devices/virtual/sec/tsp/input/enabled
     chown system system /sys/class/sec/tsp/enabled
     chmod 0660 /sys/class/sec/tsp/enabled
+    chown system system /sys/devices/virtual/sec/tsp/enabled
+    chmod 0660 /sys/devices/virtual/sec/tsp/enabled
     chown root system /proc/tsp_msg
     chmod 0440 /proc/tsp_msg
     chown system radio /sys/class/sec/tsp/pressure_enable

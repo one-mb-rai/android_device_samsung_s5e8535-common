@@ -6,6 +6,7 @@
 
 #define _REALLY_INCLUDE_SYS__SYSTEM_PROPERTIES_H_
 #include <sys/_system_properties.h>
+#include <sys/sysinfo.h>
 #include <android-base/properties.h>
 #include <android-base/logging.h>
 #include <vector>
@@ -49,6 +50,25 @@ void set_ro_build_prop(const string &prop, const string &value, bool product = t
     }
 }
 
+void set_dalvik_heap() {
+    struct sysinfo sys;
+    if (sysinfo(&sys) != 0) {
+        return;
+    }
+
+    const unsigned long long total_bytes =
+            static_cast<unsigned long long>(sys.totalram) * sys.mem_unit;
+    // Apply 4GB Dalvik heap limits when visible RAM is below ~4.4 GiB
+    if (total_bytes < 4500ULL * 1024 * 1024) {
+        property_override("dalvik.vm.heapstartsize", "8m");
+        property_override("dalvik.vm.heapgrowthlimit", "192m");
+        property_override("dalvik.vm.heapsize", "512m");
+        property_override("dalvik.vm.heaptargetutilization", "0.6");
+        property_override("dalvik.vm.heapminfree", "8m");
+        property_override("dalvik.vm.heapmaxfree", "16m");
+    }
+}
+
 void vendor_load_properties() {
 	string model;
 
@@ -58,4 +78,5 @@ void vendor_load_properties() {
     }
 
     set_ro_build_prop("model", model);
+    set_dalvik_heap();
 }

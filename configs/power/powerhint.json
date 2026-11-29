@@ -4,69 +4,80 @@
             "Name": "CPULittleClusterMinFreq",
             "Path": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq",
             "Values": [
-                "9999999",
+                "2002000",
+                "1920000",
+                "1824000",
+                "1728000",
+                "1632000",
                 "1536000",
+                "1440000",
                 "1344000",
+                "1248000",
                 "1152000",
+                "1056000",
+                "960000",
+                "864000",
                 "768000",
+                "672000",
                 "533000"
             ],
+            "DefaultIndex": 15,
             "ResetOnInit": true
         },
         {
             "Name": "CPULittleClusterMaxFreq",
             "Path": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq",
             "Values": [
-                "9999999",
+                "1152000",
+                "1344000",
+                "1536000",
+                "1632000",
                 "1824000",
-                "1536000"
+                "2002000"
             ],
-            "DefaultIndex": 0,
+            "DefaultIndex": 5,
             "ResetOnInit": true
         },
         {
             "Name": "CPUBigClusterMinFreq",
             "Path": "/sys/devices/system/cpu/cpu6/cpufreq/scaling_min_freq",
             "Values": [
-                "9999999",
+                "2400000",
+                "2288000",
+                "2208000",
+                "2112000",
+                "2016000",
+                "1920000",
+                "1824000",
+                "1728000",
                 "1632000",
+                "1536000",
                 "1440000",
+                "1344000",
                 "1248000",
+                "1152000",
                 "1056000",
+                "960000",
+                "864000",
                 "768000",
+                "672000",
                 "533000"
             ],
+            "DefaultIndex": 19,
             "ResetOnInit": true
         },
         {
             "Name": "CPUBigClusterMaxFreq",
             "Path": "/sys/devices/system/cpu/cpu6/cpufreq/scaling_max_freq",
             "Values": [
-                "9999999",
+                "1344000",
+                "1536000",
                 "1824000",
-                "1536000"
+                "2016000",
+                "2208000",
+                "2400000"
             ],
-            "DefaultIndex": 0,
-            "ResetOnInit": true
-        },
-        {
-            "Name": "LPMDisable",
-            "Path": "/sys/devices/platform/exynos-ufcc/ucc/cstate_control",
-            "Values": [
-                "0",
-                "1"
-            ],
-            "DefaultIndex": 0,
-            "ResetOnInit": true
-        },
-        {
-            "Name": "LPMDisableLevel",
-            "Path": "/sys/devices/platform/exynos-ufcc/ucc/cstate_control_level",
-            "Values": [
-                "0",
-                "1"
-            ],
-            "DefaultIndex": 0,
+            "DefaultIndex": 5,
             "ResetOnInit": true
         },
         {
@@ -82,98 +93,149 @@
                 "312000",
                 "208000"
             ],
+            "DefaultIndex": 7,
             "ResetOnInit": true
         },
         {
             "Name": "GPUMaxFreq",
             "Path": "/sys/kernel/gpu/gpu_max_clock",
             "Values": [
-                "949000",
-                "728000",
+                "312000",
+                "403000",
+                "507000",
                 "611000",
-                "403000"
+                "728000",
+                "845000",
+                "949000"
             ],
-            "DefaultIndex": 0,
+            "DefaultIndex": 6,
             "ResetOnInit": true
         },
         {
             "Name": "MIFMinFreq",
             "Path": "/sys/devices/platform/17000010.devfreq_mif/devfreq/17000010.devfreq_mif/scaling_devfreq_min",
             "Values": [
-                "2730000",
+                "2093000",
+                "1794000",
+                "1539000",
                 "1352000",
+                "1014000",
+                "845000",
+                "676000",
+                "546000",
                 "421000"
             ],
+            "DefaultIndex": 8,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "MIFMaxFreq",
+            "Path": "/sys/devices/platform/17000010.devfreq_mif/devfreq/17000010.devfreq_mif/scaling_devfreq_max",
+            "Values": [
+                "421000",
+                "546000",
+                "676000",
+                "845000",
+                "1014000",
+                "1352000",
+                "1539000",
+                "1794000",
+                "2093000"
+            ],
+            "DefaultIndex": 8,
             "ResetOnInit": true
         },
         {
             "Name": "TABoost",
             "Path": "/dev/cpuctl/top-app/cpu.uclamp.min",
             "Values": [
-                "0",
-                "1",
-                "50"
+                "100",
+                "80",
+                "50",
+                "30",
+                "1"
             ],
-            "DefaultIndex": 0,
+            "DefaultIndex": 4,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "LPMDisable",
+            "Path": "/sys/devices/platform/exynos-ufcc/ucc/cstate_control",
+            "Values": [
+                "1",
+                "0"
+            ],
+            "DefaultIndex": 1,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "LPMDisableLevel",
+            "Path": "/sys/devices/platform/exynos-ufcc/ucc/cstate_control_level",
+            "Values": [
+                "1",
+                "0"
+            ],
+            "DefaultIndex": 1,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "SchedBoost",
+            "Path": "/sys/devices/platform/ems/emstune/sched_boost",
+            "Values": [
+                "1",
+                "0"
+            ],
+            "DefaultIndex": 1,
             "ResetOnInit": true
         },
         {
             "Name": "KernelAppStartNotify",
             "Path": "/sys/kernel/mm/vmscan/am_app_launch",
             "Values": [
-                "0",
-                "1"
-            ],
-            "DefaultIndex": 0,
-            "ResetOnInit": true
-        },
-        {
-            "Name": "Memboost",
-            "Path": "/sys/kernel/mm/vmscan/mem_boost_mode_system",
-            "Values": [
-                "0",
-                "2"
-            ],
-            "DefaultIndex": 0,
-            "ResetOnInit": true
-        },
-        {
-            "Name": "EmsTuneReqMode",
-            "Path": "/sys/kernel/ems/emstune/req_mode",
-            "Values": [
-                "0",
                 "1",
-                "2",
-                "3",
-                "4",
-                "5"
+                "0"
             ],
             "DefaultIndex": 1,
             "ResetOnInit": true
         },
         {
-            "Name": "EmsTuneReqLevel",
-            "Path": "/sys/kernel/ems/emstune/req_level",
+            "Name": "EmsTuneReqMode",
+            "Path": "/sys/devices/platform/ems/emstune/req_mode",
             "Values": [
-                "0",
+                "5",
+                "4",
+                "3",
+                "2",
                 "1",
-                "2"
+                "0"
             ],
-            "DefaultIndex": 0,
+            "DefaultIndex": 5,
+            "ResetOnInit": true
+        },
+        {
+            "Name": "EmsTuneReqLevel",
+            "Path": "/sys/devices/platform/ems/emstune/req_level",
+            "Values": [
+                "2",
+                "1",
+                "0"
+            ],
+            "DefaultIndex": 2,
             "ResetOnInit": true
         },
         {
             "Name": "TouchscreenEnable",
-            "Path": "/sys/class/sec/tsp/enabled",
+            "Path": "/sys/devices/virtual/sec/tsp/enabled",
             "Values": [
-                "2,1",
-                "1,0"
+                "1,0",
+                "2,1"
             ],
+            "DefaultIndex": 1,
             "ResetOnInit": true
         },
         {
             "Name": "DoubleTapToWakeEnable",
-            "Path": "/sys/class/sec/tsp/cmd",
+            "Path": "/sys/devices/virtual/sec/tsp/cmd",
             "Values": [
                 "aot_enable,0",
                 "aot_enable,1"
@@ -187,13 +249,31 @@
             "PowerHint": "LAUNCH",
             "Node": "CPULittleClusterMinFreq",
             "Duration": 2000,
-            "Value": "9999999"
+            "Value": "2002000"
         },
         {
             "PowerHint": "LAUNCH",
             "Node": "CPUBigClusterMinFreq",
             "Duration": 2000,
-            "Value": "9999999"
+            "Value": "2400000"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "MIFMinFreq",
+            "Duration": 2000,
+            "Value": "2093000"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "GPUMinFreq",
+            "Duration": 2000,
+            "Value": "611000"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "TABoost",
+            "Duration": 2000,
+            "Value": "100"
         },
         {
             "PowerHint": "LAUNCH",
@@ -209,21 +289,105 @@
         },
         {
             "PowerHint": "LAUNCH",
-            "Node": "GPUMinFreq",
+            "Node": "SchedBoost",
             "Duration": 2000,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "KernelAppStartNotify",
+            "Duration": 2000,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "LAUNCH",
+            "Node": "EmsTuneReqLevel",
+            "Duration": 2000,
+            "Value": "2"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CPULittleClusterMinFreq",
+            "Duration": 500,
+            "Value": "1152000"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 500,
+            "Value": "1344000"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "GPUMinFreq",
+            "Duration": 500,
             "Value": "403000"
         },
         {
-            "PowerHint": "LAUNCH",
+            "PowerHint": "INTERACTION",
+            "Node": "MIFMinFreq",
+            "Duration": 500,
+            "Value": "1014000"
+        },
+        {
+            "PowerHint": "INTERACTION",
             "Node": "TABoost",
-            "Duration": 2000,
+            "Duration": 500,
+            "Value": "30"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "LPMDisable",
+            "Duration": 500,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "INTERACTION",
+            "Node": "EmsTuneReqLevel",
+            "Duration": 500,
+            "Value": "1"
+        },
+        {
+            "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 100,
+            "Value": "1536000"
+        },
+        {
+            "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+            "Node": "GPUMinFreq",
+            "Duration": 100,
+            "Value": "611000"
+        },
+        {
+            "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+            "Node": "MIFMinFreq",
+            "Duration": 100,
+            "Value": "1352000"
+        },
+        {
+            "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+            "Node": "TABoost",
+            "Duration": 100,
             "Value": "50"
         },
         {
-            "PowerHint": "LAUNCH",
+            "PowerHint": "EXPENSIVE_RENDERING",
+            "Node": "GPUMinFreq",
+            "Duration": 0,
+            "Value": "845000"
+        },
+        {
+            "PowerHint": "EXPENSIVE_RENDERING",
             "Node": "MIFMinFreq",
-            "Duration": 2000,
-            "Value": "2730000"
+            "Duration": 0,
+            "Value": "1794000"
+        },
+        {
+            "PowerHint": "INTERACTIVE",
+            "Node": "TouchscreenEnable",
+            "Duration": 0,
+            "Value": "2,1"
         },
         {
             "PowerHint": "INTERACTIVE",
@@ -238,22 +402,28 @@
             "Value": "1"
         },
         {
-            "PowerHint": "LOW_POWER",
-            "Node": "EmsTuneReqMode",
+            "PowerHint": "DISPLAY_INACTIVE",
+            "Node": "TouchscreenEnable",
             "Duration": 0,
-            "Value": "1"
+            "Value": "1,0"
+        },
+        {
+            "PowerHint": "DOUBLE_TAP_TO_WAKE",
+            "Node": "DoubleTapToWakeEnable",
+            "Duration": 0,
+            "Value": "aot_enable,1"
         },
         {
             "PowerHint": "CAMERA_LAUNCH",
             "Node": "CPULittleClusterMinFreq",
             "Duration": 2000,
-            "Value": "9999999"
+            "Value": "1824000"
         },
         {
             "PowerHint": "CAMERA_LAUNCH",
             "Node": "CPUBigClusterMinFreq",
             "Duration": 2000,
-            "Value": "9999999"
+            "Value": "2208000"
         },
         {
             "PowerHint": "CAMERA_LAUNCH",
@@ -263,39 +433,99 @@
         },
         {
             "PowerHint": "CAMERA_LAUNCH",
-            "Node": "TABoost",
-            "Duration": 0,
+            "Node": "LPMDisable",
+            "Duration": 2000,
             "Value": "1"
         },
         {
-            "PowerHint": "CAMERA_STREAMING_MID",
-            "Node": "EmsTuneReqMode",
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "SchedBoost",
             "Duration": 2000,
-            "Value": "5"
+            "Value": "1"
         },
         {
-            "PowerHint": "CAMERA_STREAMING_HIGH",
-            "Node": "EmsTuneReqMode",
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "EmsTuneReqLevel",
             "Duration": 2000,
-            "Value": "5"
+            "Value": "2"
         },
         {
-            "PowerHint": "CAMERA_STREAMING_LOW",
-            "Node": "EmsTuneReqMode",
-            "Duration": 2000,
-            "Value": "5"
-        },
-        {
-            "PowerHint": "CAMERA_STREAMING_SECURE",
-            "Node": "EmsTuneReqMode",
-            "Duration": 2000,
-            "Value": "5"
+            "PowerHint": "CAMERA_LAUNCH",
+            "Node": "TABoost",
+            "Duration": 0,
+            "Value": "50"
         },
         {
             "PowerHint": "CAMERA_SHOT",
             "Node": "EmsTuneReqMode",
             "Duration": 2000,
             "Value": "5"
+        },
+        {
+            "PowerHint": "CAMERA_SHOT",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 1000,
+            "Value": "1824000"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_LOW",
+            "Node": "EmsTuneReqMode",
+            "Duration": 0,
+            "Value": "5"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_MID",
+            "Node": "EmsTuneReqMode",
+            "Duration": 0,
+            "Value": "5"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_HIGH",
+            "Node": "EmsTuneReqMode",
+            "Duration": 0,
+            "Value": "5"
+        },
+        {
+            "PowerHint": "CAMERA_STREAMING_SECURE",
+            "Node": "EmsTuneReqMode",
+            "Duration": 0,
+            "Value": "5"
+        },
+        {
+            "PowerHint": "AUDIO_LAUNCH",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 2000,
+            "Value": "1344000"
+        },
+        {
+            "PowerHint": "AUDIO_STREAMING_LOW_LATENCY",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 0,
+            "Value": "1536000"
+        },
+        {
+            "PowerHint": "GAME_LOADING",
+            "Node": "CPULittleClusterMinFreq",
+            "Duration": 2000,
+            "Value": "2002000"
+        },
+        {
+            "PowerHint": "GAME_LOADING",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 2000,
+            "Value": "2400000"
+        },
+        {
+            "PowerHint": "GAME_LOADING",
+            "Node": "GPUMinFreq",
+            "Duration": 2000,
+            "Value": "845000"
+        },
+        {
+            "PowerHint": "GAME_LOADING",
+            "Node": "MIFMinFreq",
+            "Duration": 2000,
+            "Value": "2093000"
         },
         {
             "PowerHint": "GAME_LOADING",
@@ -310,58 +540,40 @@
             "Value": "3"
         },
         {
-            "PowerHint": "LAUNCH",
-            "Node": "KernelAppStartNotify",
-            "Duration": 2000,
+            "PowerHint": "LOW_POWER",
+            "Node": "EmsTuneReqMode",
+            "Duration": 0,
             "Value": "1"
         },
         {
-            "PowerHint": "LAUNCH",
-            "Node": "Memboost",
-            "Duration": 2000,
-            "Value": "2"
+            "PowerHint": "FIXED_PERFORMANCE",
+            "Node": "CPUBigClusterMinFreq",
+            "Duration": 0,
+            "Value": "1344000"
+        },
+        {
+            "PowerHint": "FIXED_PERFORMANCE",
+            "Node": "CPUBigClusterMaxFreq",
+            "Duration": 0,
+            "Value": "1344000"
         },
         {
             "PowerHint": "SUSTAINED_PERFORMANCE",
             "Node": "CPULittleClusterMaxFreq",
             "Duration": 0,
-            "Value": "1536000"
+            "Value": "1632000"
         },
         {
             "PowerHint": "SUSTAINED_PERFORMANCE",
             "Node": "CPUBigClusterMaxFreq",
             "Duration": 0,
-            "Value": "1536000"
+            "Value": "1824000"
         },
         {
             "PowerHint": "SUSTAINED_PERFORMANCE",
             "Node": "GPUMaxFreq",
             "Duration": 0,
-            "Value": "403000"
-        },
-        {
-            "PowerHint": "INTERACTION",
-            "Node": "MIFMinFreq",
-            "Duration": 0,
-            "Value": "1352000"
-        },
-        {
-            "PowerHint": "INTERACTIVE",
-            "Node": "TouchscreenEnable",
-            "Duration": 0,
-            "Value": "2,1"
-        },
-        {
-            "PowerHint": "DOUBLE_TAP_TO_WAKE",
-            "Node": "DoubleTapToWakeEnable",
-            "Duration": 0,
-            "Value": "aot_enable,1"
-        },
-        {
-            "PowerHint": "EXPENSIVE_RENDERING",
-            "Node": "GPUMinFreq",
-            "Duration": 0,
-            "Value": "845000"
+            "Value": "507000"
         }
     ]
 }

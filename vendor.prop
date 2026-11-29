@@ -43,8 +43,10 @@ vendor.media.omx=0
 
 ## Dalvik
 dalvik.vm.dex2oat64.enabled=true
-dalvik.vm.dex2oat-cpu-set=0,1,2,3
-dalvik.vm.dex2oat-threads=4
+dalvik.vm.boot-dex2oat-threads=8
+dalvik.vm.boot-dex2oat-cpu-set=0,1,2,3,4,5,6,7
+dalvik.vm.dex2oat-threads=6
+dalvik.vm.dex2oat-cpu-set=0,1,2,3,4,5
 
 ## Display
 debug.sf.use_phase_offsets_as_durations=1
@@ -58,8 +60,8 @@ debug.sf.show_refresh_rate_overlay_render_rate=true
 ro.surface_flinger.max_frame_buffer_acquired_buffers=3
 ro.surface_flinger.game_default_frame_rate_override=60
 ro.surface_flinger.use_content_detection_for_refresh_rate=true
-ro.surface_flinger.set_idle_timer_ms=250
-ro.surface_flinger.set_touch_timer_ms=300
+ro.surface_flinger.set_idle_timer_ms=1500
+ro.surface_flinger.set_touch_timer_ms=2000
 ro.surface_flinger.set_display_power_timer_ms=1000
 ro.surface_flinger.enable_frame_rate_override=true
 ro.surface_flinger.protected_contents=1
@@ -79,10 +81,11 @@ ro.frp.pst=/dev/block/persistent
 persist.sys.fuse.passthrough.enable=true
 
 ## Graphics
-debug.renderengine.backend=skiavkthreaded
+debug.renderengine.backend=skiaglthreaded
 debug.hwui.skia_atrace_enabled=false
 debug.sf.auto_latch_unsignaled=0
 debug.sf.latch_unsignaled=1
+debug.sf.enable_gl_backpressure=1
 debug.sf.enable_transaction_tracing=false
 debug.sf.treat_170m_as_sRGB=1
 debug.sf.predict_hwc_composition_strategy=0
@@ -97,6 +100,10 @@ ro.incremental.enable=yes
 ro.lmk.use_psi=true
 ro.lmk.kill_heaviest_task=true
 ro.lmk.kill_timeout_ms=100
+ro.lmk.psi_complete_stall_ms=150
+ro.lmk.downgrade_pressure_to_thrashing=true
+ro.config.use_freezer=true
+ro.sys.fw.bg_apps_limit=36
 
 ## Manufacturer
 ro.soc.manufacturer=Samsung
