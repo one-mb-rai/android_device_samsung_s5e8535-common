@@ -1058,6 +1058,9 @@ on early-fs
      write /sys/block/sdh/queue/scheduler ssg
      write /sys/class/block/mmcblk0/queue/scheduler ssg
      write /sys/class/block/mmcblk1/queue/scheduler ssg
+     write /sys/block/sda/queue/read_ahead_kb 256
+     write /sys/class/block/mmcblk0/queue/read_ahead_kb 256
+     write /sys/class/block/mmcblk1/queue/read_ahead_kb 256
 
 on late-fs
     mount_all /vendor/etc/fstab.${ro.hardware} --late
@@ -1138,7 +1141,8 @@ on fs
     chown system radio /sys/class/power_supply/battery/batt_temp_control_test
     chmod 0664 /efs/Battery/fg_full_voltage
     chmod 0664 /sys/class/power_supply/battery/fg_full_voltage
-    chown system radio /sys/class/power_supply/battery/charging_enabled
+    chmod 0664 /sys/class/power_supply/battery/battery_charging_enabled
+    chown system system /sys/class/power_supply/battery/battery_charging_enabled
     chown system radio /sys/class/power_supply/battery/batt_reset_soc
     chown system radio /sys/class/power_supply/battery/batt_slate_mode
     chown system radio /sys/class/power_supply/battery/batt_factory_mode
@@ -1485,7 +1489,8 @@ on fs
     chown system radio /sys/class/sec/switch/uart_en
     chown system radio /sys/class/sec/switch/otg_test
     chown system radio /sys/class/sec/switch/apo_factory
-    chown system radio /sys/class/sec/switch/afc_disable
+    chmod 0664 /sys/class/sec/switch/afc_disable
+    chown system system /sys/class/sec/switch/afc_disable
     chown system radio /sys/class/sec/switch/afc_set_voltage
     chown system radio /sys/class/sec/switch/hiccup
     chown system radio /sys/class/sec/switch/jig_disable
