@@ -118,9 +118,7 @@ PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := 450dpi
 PRODUCT_AAPT_PREBUILT_DPI := xxxhdpi xxhdpi xhdpi hdpi
 
-# Doze
-PRODUCT_PACKAGES += \
-    SamsungDoze
+# Doze (omitted on PixelOS: SamsungDoze requires lineage-sdk org.lineageos.platform.internal)
 
 # DRM
 PRODUCT_PACKAGES += \
