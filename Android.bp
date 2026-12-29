@@ -12,6 +12,7 @@ soong_namespace {
 
 cc_library_headers {
     name: "audio_proxy_headers",
+    vendor_available: true,
     export_include_dirs: ["include"],
 }
 
