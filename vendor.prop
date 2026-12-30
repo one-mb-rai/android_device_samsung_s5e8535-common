@@ -81,7 +81,7 @@ ro.frp.pst=/dev/block/persistent
 persist.sys.fuse.passthrough.enable=true
 
 ## Graphics
-debug.renderengine.backend=skiaglthreaded
+debug.renderengine.backend=skiavkthreaded
 debug.hwui.skia_atrace_enabled=false
 debug.sf.auto_latch_unsignaled=0
 debug.sf.latch_unsignaled=1
@@ -90,8 +90,7 @@ debug.sf.enable_transaction_tracing=false
 debug.sf.treat_170m_as_sRGB=1
 debug.sf.predict_hwc_composition_strategy=0
 persist.sys.sf.color_saturation=1.0
-graphics.gpu.profiler.support=true
-ro.surface_flinger.supports_background_blur=1
+ro.surface_flinger.supports_background_blur=0
 ro.opengles.version=196610
 
 ## IncrementalFS
